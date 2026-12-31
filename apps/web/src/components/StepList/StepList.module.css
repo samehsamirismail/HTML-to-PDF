@@ -1,0 +1,12 @@
+.steps { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.steps li { display: flex; gap: var(--space-3); color: var(--color-text-soft); }
+.steps li > :is(svg, span) { margin-block-start: 0.2rem; }
+.steps li > div { flex: 1; }
+.steps li[data-state="done"] { color: var(--color-text); }
+.steps li[data-state="done"] > svg { color: var(--color-success); }
+.steps li[data-state="current"] { color: var(--color-text); font-weight: var(--weight-strong); }
+.more { color: var(--color-text-soft); font-size: var(--text-sm); font-weight: var(--weight-text); }
+.bar { display: block; inline-size: 100%; max-inline-size: 20rem; margin-block-start: var(--space-2); accent-color: var(--color-action); }
+.moving, .still { display: inline-flex; }
+.still { display: none; }
+@media (prefers-reduced-motion: reduce) { .moving { display: none; } .still { display: inline-flex; } }

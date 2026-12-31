@@ -1,0 +1,6 @@
+.dialog { inline-size: min(28rem, 100% - 2 * var(--gutter)); padding: var(--space-5); border: 0; border-radius: var(--radius-layer); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-layer); }
+.dialog[open] { animation: fade var(--time-base) var(--ease); }
+.dialog::backdrop { background: rgb(15 40 33 / 0.5); }
+.body { margin-block: var(--space-4) var(--space-5); overflow-wrap: anywhere; }
+@keyframes fade { from { opacity: 0; } }
+@media (forced-colors: active) { .dialog { border: 1px solid; } }

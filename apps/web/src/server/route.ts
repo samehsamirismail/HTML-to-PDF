@@ -34,7 +34,7 @@ export function checkOrigin(request: Request): void {
   if (request.headers.get("origin") !== env().APP_ORIGIN) throw new AppError("BAD_ORIGIN");
 }
 
-type Context = { params: Promise<Record<string, string>> };
+type Context = { params: Promise<object> };
 
 /** The one wrapper around every route: errors, logging and nothing else. */
 export function handle(run: (input: RouteInput) => Promise<unknown>) {
@@ -44,7 +44,7 @@ export function handle(run: (input: RouteInput) => Promise<unknown>) {
     let response: Response;
     let code: string | undefined;
     try {
-      response = reply(await run({ request, params: (await context?.params) ?? {}, requestId }));
+      response = reply(await run({ request, params: ((await context?.params) ?? {}) as Record<string, string>, requestId }));
     } catch (error) {
       if (error instanceof AppError) {
         code = error.code;

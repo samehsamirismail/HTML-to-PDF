@@ -1,0 +1,47 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-height);
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--color-action);
+  border-radius: var(--radius-control);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--time-fast) var(--ease);
+}
+.second { background: var(--paper); border-color: var(--color-control-border); color: var(--ink); }
+.quiet { background: none; border-color: transparent; color: var(--color-action); padding-inline: var(--space-2); text-decoration: underline; text-underline-offset: 0.2em; }
+.danger { background: var(--color-danger); border-color: var(--color-danger); }
+.large { min-block-size: var(--control-height-lg); font-size: var(--text-lg); }
+:global(.on-mat) .button { background: var(--paper); border-color: var(--paper); color: var(--mat-deep); }
+
+.iconButton {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--control-height);
+  block-size: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  cursor: pointer;
+}
+.iconDanger { color: var(--color-danger); }
+
+@media (hover: hover) {
+  .button:hover { background: var(--color-action-hover); }
+  .second:hover, :global(.on-mat) .button:hover { background: var(--mat-tint); }
+  .quiet:hover { background: none; text-decoration-thickness: 2px; }
+  .danger:hover { background: color-mix(in srgb, var(--red) 82%, black); }
+  .iconButton:hover { background: var(--mat-tint); }
+}
+.button:active { translate: 0 1px; }
+.button.button[aria-disabled="true"] { background: var(--desk); border-color: var(--rule); color: var(--ink-soft); cursor: not-allowed; translate: none; }
+.iconButton[aria-disabled="true"] { color: var(--ink-soft); opacity: 0.55; background: none; cursor: not-allowed; }
+@media (max-width: 37.49rem) { .button:not(.second, .quiet) { inline-size: 100%; } }

@@ -1,0 +1,4 @@
+.icon { flex: none; inline-size: var(--icon); block-size: var(--icon); }
+.turning { animation: turn 1.2s linear infinite; }
+@keyframes turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .turning { animation: none; } }
