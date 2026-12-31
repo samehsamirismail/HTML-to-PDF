@@ -14,7 +14,7 @@ test("US-13 ADM-01 ADM-02 ADM-04 ADM-05 ADM-06 an admin signs in with two steps,
   await expectAccessible(page);
 
   // Contacts are masked, so the first letter tells this user from those of other tests.
-  const other = await browser.newContext({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-forwarded-for": "198.51.100.77" } });
+  const other = await browser.newContext({ extraHTTPHeaders });
   const userPage = await other.newPage();
   await signUp(userPage, `z${Date.now()}@example.com`);
   await userPage.goto("/admin");

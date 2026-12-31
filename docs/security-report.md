@@ -21,7 +21,7 @@ This is the developer's own check. The outside audit (SEC-17) has not been done,
 | SEC-13 | Only build files, the icon and the six sample files on the home page are public | Requests for `.env`, `.git/config`, `package.json`, `next.config.ts`, a backup and the build ID gave 404 on the local app | Repeat on the real domain |
 | SEC-14 | Two database accounts. The app's account cannot change tables or the activity log. | Test, and the same check on a restored copy | Closing the public network is a hosting step |
 | SEC-15 | Argon2id for passwords, keyed hash for codes and session tokens | Test reads the stored rows | Done |
-| SEC-16 | Gitleaks searches the full history on each pull request | See the Secrets job of the latest check | Done when that job passes |
+| SEC-16 | Gitleaks searches the full history on each pull request | See the Secrets job of the latest check | Done. The only match in the history is the list of common passwords, which is not a secret. |
 | SEC-17 | Outside audit | None | Not started, waits for decision D-9 |
 | SEC-18 | The converter can only leave through `egress`, which checks the address it connects to. A firewall script repeats the rule on the machine. | Tests with private addresses in many notations, redirects, names that point inside, and tunnels. The hostile page reached none of its targets. | The firewall script was tried in a separate network on one computer, not on a real machine |
 | SEC-19 | Limited account, Chromium sandbox on, no added privileges, read-only disk, memory and processor limits, a token for one job at a time | Tests on job tokens and on cookies between jobs | Done |
