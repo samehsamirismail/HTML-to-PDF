@@ -186,6 +186,5 @@ Node.js 26, TypeScript 6.0.3, Next.js 16.5.3, React 19.3.1, Better Auth 1.7.32, 
 
 - Pages behind a sign-in, paywall or CAPTCHA are refused. The app does not try to get around them.
 - PDFs are tagged for accessibility, but they are not certified as PDF/UA.
-- The legal pages are drafts with gaps in brackets. A lawyer should complete them before launch.
 - Browser tests run in Chromium only. Safari and Firefox are on the list of [manual checks](docs/manual-checks.md).
 - The outside security audit and the 40-page quality set have not been done. The [security report](docs/security-report.md) says what was checked and what was not.
