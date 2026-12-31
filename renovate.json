@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests", "helpers:pinGitHubActionDigests"],
+  "vulnerabilityAlerts": { "enabled": true },
+  "packageRules": [
+    {
+      "description": "Playwright carries the browser that opens untrusted pages, so it comes first (SEC-12). The npm packages and the image must have the same version.",
+      "matchPackageNames": ["playwright", "@playwright/test", "mcr.microsoft.com/playwright"],
+      "groupName": "Playwright",
+      "prPriority": 10,
+      "schedule": ["at any time"]
+    },
+    { "matchUpdateTypes": ["minor", "patch"], "matchPackageNames": ["!playwright", "!@playwright/test", "!mcr.microsoft.com/playwright"], "groupName": "Small updates", "schedule": ["before 6am on monday"] }
+  ]
+}

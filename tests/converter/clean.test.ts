@@ -43,6 +43,9 @@ test("OUT-01, OUT-02: wide tables and long lines fit, and header rows repeat", a
     const text = (await pdfText(pdf!)).join("\n");
     for (const mark of [layout === "clean" ? "R4C14" : "R4C1", "END-120", "ADDRESS-END"]) expect(text.replace(/\s+/g, "")).toContain(mark);
     expect(text.replace(/\s+/g, "")).toContain("size-29");
+    // Some sites make words in code samples into buttons, to explain them on hover.
+    expect(text).toMatch(layout === "clean" ? /const hoverWord = 1;/ : /hoverWord/);
+    if (layout === "clean") expect(text).not.toContain("COPY-BUTTON");
     const sheets = (await pdfText(pdf!)).filter((sheet) => sheet.includes("END-"));
     for (const sheet of sheets.slice(0, -1)) expect(sheet).toContain("HEADER-NUMBER");
   }

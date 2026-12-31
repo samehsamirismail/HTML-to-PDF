@@ -72,7 +72,7 @@ export function createAdmin(): { email: string; code: () => Promise<string> } {
   return { email, code: () => createOTP(secret, { digits: 6, period: 30 }).totp() };
 }
 
-/** WCAG 2.2 AA, as far as a tool can check it (NFR-06). */
+/** WCAG 2.2 AA, as far as a tool can check it (NFR-07). */
 export async function expectAccessible(page: Page): Promise<void> {
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
   expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);

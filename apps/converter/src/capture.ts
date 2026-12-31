@@ -80,7 +80,8 @@ function readPage() {
     // Text meant only for screen readers, and formulas that repeat a picture.
     if (style.position === "absolute" && box.width <= 1.5 && box.height <= 1.5 && style.overflow !== "visible") return null;
     if (tag === "math") return out.createTextNode(node.querySelector("annotation[encoding='application/x-tex']")?.textContent?.trim() ?? node.textContent ?? "");
-    if (tag === "button" && !node.closest("h1,h2,h3,h4,h5,h6") && !node.querySelector("img")) return null;
+    // Buttons are controls, except those that hold words of a heading, a sentence or a code sample.
+    if (tag === "button" && !node.closest("h1,h2,h3,h4,h5,h6,p,code") && !node.querySelector("img")) return null;
 
     let name = tag;
     if (tag === "button" || tag === "slot" || tag === "font") name = "span";

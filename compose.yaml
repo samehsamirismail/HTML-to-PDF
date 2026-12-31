@@ -71,8 +71,10 @@ services:
     image: html-to-pdf-egress
     environment:
       APP_ENV: local
-      APP_PRIVATE_URL: http://web:3000
+      # "npm run dev" on this computer: LOCAL_APP_URL=http://host.docker.internal:3000
+      APP_PRIVATE_URL: ${LOCAL_APP_URL:-http://web:3000}
       PRIVATE_TEST_HOSTS: samples.test
+    extra_hosts: ["host.docker.internal:host-gateway"]
     networks: [default, sealed]
 
   converter:

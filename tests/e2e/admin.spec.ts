@@ -1,6 +1,6 @@
 import { createAdmin, expect, expectAccessible, PASSWORD, signUp, test } from "./support.ts";
 
-test("ADM-01 to ADM-05 an admin signs in with two steps, suspends a user and blocks a site", async ({ page, browser, extraHTTPHeaders }) => {
+test("US-13 ADM-01 ADM-02 ADM-04 ADM-05 ADM-06 an admin signs in with two steps, suspends a user and blocks a site", async ({ page, browser, extraHTTPHeaders }) => {
   const admin = createAdmin();
   await page.goto("/admin");
   await page.waitForURL("**/admin/sign-in");

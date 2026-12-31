@@ -11,7 +11,7 @@ import { AppError } from "../errors.ts";
 import { isLeakedPassword } from "../integrations/leaked-passwords.ts";
 import { log } from "../log.ts";
 import { check } from "../validate.ts";
-import { sendCode, useCode } from "./codes.ts";
+import { sendCode, redeemCode } from "./codes.ts";
 import { clientIp, contactKey, HOUR, MINUTE, takeToken } from "./limits.ts";
 
 export const emailSchema = z.string().trim().toLowerCase().pipe(z.email().max(254));
@@ -170,7 +170,7 @@ async function codeSignIn(request: Request, path: string, ticket: string[]): Pro
  */
 export async function verifyEmail(request: Request, input: unknown): Promise<Response> {
   const { email, code } = check(z.strictObject({ email: emailSchema, code: codeSchema }), input);
-  await useCode("verify-email", email, code);
+  await redeemCode("verify-email", email, code);
   const owner = await users.findUserByEmail(email);
   if (!owner || owner.id !== readPending(request)) throw new AppError("CODE_EXPIRED");
   return codeSignIn(request, "/code/verify-email", [owner.id]);
@@ -180,7 +180,7 @@ export async function verifyEmail(request: Request, input: unknown): Promise<Res
 export async function mobileSignIn(request: Request, input: unknown): Promise<Response> {
   requireMobile();
   const { phoneNumber, code } = check(z.strictObject({ phoneNumber: phoneSchema, code: codeSchema }), input);
-  await useCode("mobile-sign-in", phoneNumber, code);
+  await redeemCode("mobile-sign-in", phoneNumber, code);
   return codeSignIn(request, "/code/mobile-sign-in", [phoneNumber]);
 }
 
@@ -188,7 +188,7 @@ export async function mobileSignIn(request: Request, input: unknown): Promise<Re
 export async function resetPassword(input: unknown): Promise<object> {
   const { email, code, password } = check(z.strictObject({ email: emailSchema, code: codeSchema, password: newPasswordSchema }), input);
   await refuseWeakPassword(password);
-  await useCode("reset-password", email, code);
+  await redeemCode("reset-password", email, code);
   const owner = await users.findUserByEmail(email);
   if (!owner?.emailVerified) throw new AppError("CODE_EXPIRED");
   await users.addEmailMethod(owner.id, email, await hashPassword(password));

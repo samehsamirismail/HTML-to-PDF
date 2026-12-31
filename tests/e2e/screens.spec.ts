@@ -4,20 +4,20 @@ import { checkPage, expect, expectAccessible, expectNoSidewaysScroll, SAMPLES, s
 async function review(page: Page) {
   await expectAccessible(page);
   await expectNoSidewaysScroll(page);
-  // OUT-08: the interface is ready for Arabic, so it must also hold from right to left.
+  // The interface is ready for Arabic, so it must also hold from right to left.
   await page.evaluate(() => (document.documentElement.dir = "rtl"));
   await expectNoSidewaysScroll(page);
 }
 
 for (const path of ["/", "/sign-in", "/sign-up", "/mobile", "/forgot-password", "/admin/sign-in", "/privacy", "/terms", "/data-deletion", "/contact", "/copyright", "/no-such-page"]) {
-  test(`NFR-06 NFR-07 ${path} is accessible and fits every width`, async ({ page }) => {
+  test(`NFR-07 NFR-09 ${path} is accessible and fits every width`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await review(page);
   });
 }
 
-test("NFR-06 NFR-07 the screens of a signed-in user are accessible and fit every width", async ({ page }) => {
+test("NFR-07 NFR-09 the screens of a signed-in user are accessible and fit every width", async ({ page }) => {
   await signUp(page);
   await review(page);
   await page.goto("/files");
@@ -40,7 +40,7 @@ test("NFR-06 NFR-07 the screens of a signed-in user are accessible and fit every
   await review(page);
 });
 
-test("NFR-06 the keyboard reaches the content first and the sign-in form in order", async ({ page }) => {
+test("NFR-07 the keyboard reaches the content first and the sign-in form in order", async ({ page }) => {
   await page.goto("/sign-in");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();

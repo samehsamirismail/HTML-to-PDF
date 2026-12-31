@@ -1,0 +1,57 @@
+# The converter machine: docker compose up -d
+# Next to this file: seccomp.json, caddy-root.crt (from the app machine) and .env with
+#   IMAGES=ghcr.io/owner/html-to-pdf   TAG=v1.0.0
+#   CONVERTER_TOKEN=                   The same value as on the app machine. The only secret here.
+#   APP_PRIVATE_URL=https://10.0.0.5:8443
+#   DENIED_HOSTS=example.com,203.0.113.10
+# Run firewall.sh first.
+name: converter
+
+x-converter: &converter
+  image: ${IMAGES:?}/converter:${TAG:?}
+  restart: always
+  read_only: true
+  tmpfs: ["/tmp:mode=1777,size=1g"]
+  shm_size: 512m
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges", "seccomp=seccomp.json"]
+  networks: [sealed]
+  depends_on: [egress]
+  # Do not add "init: true": it would keep a process that holds the token (architecture 5.1).
+  logging: &logging { driver: local, options: { max-size: 20m, max-file: "10" } }
+
+services:
+  egress:
+    image: ${IMAGES}/egress:${TAG}
+    restart: always
+    environment:
+      APP_ENV: production
+      APP_PRIVATE_URL: ${APP_PRIVATE_URL:?}
+      APP_PRIVATE_CA_FILE: /caddy-root.crt
+      DENIED_HOSTS: ${DENIED_HOSTS:?}
+    volumes: ["./caddy-root.crt:/caddy-root.crt:ro"]
+    # Public resolvers, because firewall.sh closes the way to private ones.
+    dns: [1.1.1.1, 8.8.8.8]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges]
+    networks: [out, sealed]
+    logging: *logging
+
+  converter:
+    <<: *converter
+    environment: &env { JOB_KIND: convert, API_URL: "http://egress:8081", PROXY_URL: "http://egress:3128", CONVERTER_TOKEN: "${CONVERTER_TOKEN:?}" }
+    mem_limit: 2g
+    cpus: 1.5
+    deploy: { replicas: 5 }
+
+  checker:
+    <<: *converter
+    environment: { <<: *env, JOB_KIND: check }
+    mem_limit: 1g
+    cpus: 1
+    deploy: { replicas: 3 }
+
+networks:
+  out:
+  sealed: { internal: true }

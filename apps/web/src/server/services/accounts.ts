@@ -7,7 +7,7 @@ import * as users from "../data/users.ts";
 import { env, facebookEnabled } from "../env.ts";
 import { AppError } from "../errors.ts";
 import { check } from "../validate.ts";
-import { sendCode, useCode } from "./codes.ts";
+import { sendCode, redeemCode } from "./codes.ts";
 import { MINUTE, takeToken } from "./limits.ts";
 import { codeSchema, emailSchema, maskEmail, maskPhone, newPasswordSchema, phoneSchema, refuseWeakPassword, requireMobile } from "./sign-in.ts";
 
@@ -90,7 +90,7 @@ export async function confirmAddMethod(viewer: Viewer, input: unknown): Promise<
   const data = check(confirmSchema, input);
   await refuseIfPresent(viewer, data.type);
   if (data.type === "email") await refuseWeakPassword(data.password);
-  await useCode(data.type === "email" ? "add-email" : "add-mobile", data.destination, data.code);
+  await redeemCode(data.type === "email" ? "add-email" : "add-mobile", data.destination, data.code);
   const owner = await ownerOf(data.type, data.destination);
   if (owner && owner.id !== viewer.user.id) throw new AppError("METHOD_TAKEN");
   if (data.type === "email") await users.addEmailMethod(viewer.user.id, data.destination, await hashPassword(data.password));

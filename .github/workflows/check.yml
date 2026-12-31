@@ -1,0 +1,100 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Every Monday, so new vulnerabilities are found without a change (SEC-12, SEC-16).
+    - cron: "0 5 * * 1"
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run check:requirements
+      - run: npm run setup
+      - run: npm run check:bundle
+      - run: npx vitest run --project unit
+      - run: docker compose up -d --wait db mail bucket
+      - run: npx vitest run --project integration
+      - run: npm audit --audit-level=high
+
+  converter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PDFBOX_JAR: ${{ github.workspace }}/.tools/pdfbox.jar
+      EPUBCHECK_JAR: ${{ github.workspace }}/.tools/epubcheck-5.4.0/epubcheck.jar
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts
+      - name: Install the browser, poppler and two checking tools
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils default-jre-headless
+          # Ubuntu 24.04 stops unprivileged user namespaces, which Chromium's sandbox needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          mkdir .tools
+          curl -fsSL -o "$PDFBOX_JAR" https://repo1.maven.org/maven2/org/apache/pdfbox/pdfbox-app/3.0.8/pdfbox-app-3.0.8.jar
+          echo "f6b3a80c39747ff0ef5d06708bc03882152403de58dbef4a1fbffbee568eceb1  $PDFBOX_JAR" | sha256sum -c
+          curl -fsSL -o .tools/epubcheck.zip https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip
+          unzip -q .tools/epubcheck.zip -d .tools
+      - run: npx vitest run --project converter
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: npm run setup
+      - run: docker compose build
+      - run: docker compose up -d
+      - name: Wait for the app
+        run: timeout 120 sh -c 'until curl -fsS http://localhost:3000/api/health; do sleep 2; done'
+      - run: npm run test:e2e
+      - if: failure()
+        run: docker compose logs --no-color > compose.log
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-tests
+          path: |
+            playwright-report
+            compose.log
+      - name: Scan the images
+        run: |
+          for image in web egress converter; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image \
+              --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 1 --quiet "html-to-pdf-$image"
+          done
+
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - name: Search the full history for secrets (SEC-16)
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest git /repo --redact --no-banner
+      - name: Search the code for unsafe patterns
+        run: docker run --rm -v "$PWD:/src" semgrep/semgrep semgrep scan --config p/typescript --config p/react --config p/nodejs --error --quiet /src

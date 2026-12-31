@@ -47,7 +47,7 @@ export async function sendCode(purpose: CodePurpose, destination: string, ip: st
 }
 
 /** Uses up a code, or throws what the person can do next. */
-export async function useCode(purpose: CodePurpose, destination: string, code: string): Promise<void> {
+export async function redeemCode(purpose: CodePurpose, destination: string, code: string): Promise<void> {
   const target = keyedHash("destination", destination);
   const row = await countAttempt(purpose, target, MAX_ATTEMPTS);
   if (!row) {

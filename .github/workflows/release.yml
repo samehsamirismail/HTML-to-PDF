@@ -1,0 +1,30 @@
+# Builds the images once for a version tag such as v1.0.0 and stores them in GitHub's registry.
+# Deployment stays a manual step, because the owner approves each release (docs/runbook.md).
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          - { name: web, file: apps/web/Dockerfile, target: "" }
+          - { name: tools, file: apps/web/Dockerfile, target: "--target tools" }
+          - { name: egress, file: apps/egress/Dockerfile, target: "" }
+          - { name: converter, file: apps/converter/Dockerfile, target: "" }
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        env: { TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Build and push
+        run: |
+          image="ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')/${{ matrix.name }}:$GITHUB_REF_NAME"
+          docker build ${{ matrix.target }} -f ${{ matrix.file }} -t "$image" .
+          docker push "$image"

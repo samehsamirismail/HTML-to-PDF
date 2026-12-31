@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { PDFDocument } from "@cantoo/pdf-lib";
 import { checkPage, expect, fillSignUp, newEmail, SAMPLES, signUp, test } from "./support.ts";
 
-test("US-01 a visitor converts a page to PDF and EPUB and finds it in My files", async ({ page }) => {
+test("US-01 US-05 US-06 US-11 US-12 FIL-05 a visitor converts a page to PDF and EPUB and finds it in My files", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Web address").fill(`${SAMPLES}/article.html`);
   await page.getByRole("button", { name: "Convert page" }).click();
@@ -43,7 +43,7 @@ test("US-01 a visitor converts a page to PDF and EPUB and finds it in My files",
   await expect(page.getByText("You have no files yet")).toBeVisible();
 });
 
-test("US-05 several pages become one book, and one missing page does not stop it", async ({ page }) => {
+test("US-07 MUL-03 several pages become one book, and one missing page does not stop it", async ({ page }) => {
   await signUp(page);
   await checkPage(page, `${SAMPLES}/article.html`, "How paper sizes work");
   await page.getByRole("radio", { name: "Several pages from this site" }).check();
@@ -60,7 +60,7 @@ test("US-05 several pages become one book, and one missing page does not stop it
   await expect(page.getByRole("listitem").filter({ hasText: "missing.html" })).toContainText("The site says this page doesn't exist");
 });
 
-test("CNV-06 problems are explained where they happen", async ({ page }) => {
+test("URL-04 US-10 problems are explained where they happen", async ({ page }) => {
   await signUp(page);
   const address = page.getByLabel("Web address");
   const check = page.getByRole("button", { name: "Check page" });

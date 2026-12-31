@@ -6,8 +6,8 @@
     "deletion": "Data deletion", "contact": "Contact", "copyright": "Copyright complaints", "narrow": "Open the admin area on a wider screen"
   },
   "common": {
-    "tryAgain": "Try again", "change": "Change", "or": "or", "close": "Close", "optional": "(optional)", "newWindow": "opens in a new tab",
-    "offline": "You're offline. Check your connection and try again.", "loading": "Loading", "saved": "Saved.", "remove": "Remove", "add": "Add"
+    "tryAgain": "Try again", "change": "Change", "or": "or", "newWindow": "opens in a new tab",
+    "offline": "You're offline. Check your connection and try again.", "remove": "Remove"
   },
   "home": {
     "title": "Turn a web page into a PDF or EPUB",
@@ -35,8 +35,7 @@
     "passwordChanged": "Password changed. Sign in with the new one.", "accountDeleted": "Your account is closed. Your files and personal data will be removed within 24 hours.",
     "facebookCancelled": "Facebook sign-in was cancelled.", "facebookExists": "Sign in the way you did before, then add Facebook in account settings.",
     "facebookFailed": "Facebook sign-in didn't work. Try again, or use another way to sign in.",
-    "codeTitle": "Enter your code", "codeSent": "We sent a 6-digit code to <to></to>.", "codeMaybe": "If that address can receive a code, we've sent one.",
-    "codeLabel": "6-digit code", "confirmCode": "Confirm code", "checking": "Checking", "expiresIn": "Code expires in", "expired": "This code has expired. Send a new one.",
+    "codeTitle": "Enter your code", "codeSent": "We sent a 6-digit code to <to></to>.",     "codeLabel": "6-digit code", "confirmCode": "Confirm code", "checking": "Checking", "expiresIn": "Code expires in", "expired": "This code has expired. Send a new one.",
     "sendNew": "Send a new code", "sendNewIn": "You can send a new code in {seconds, plural, one {# second} other {# seconds}}", "oneMinute": "Your code expires in 1 minute.", "newSent": "We sent a new code.",
     "startAgain": "Start again from the sign-in page", "nothingSent": "There is no code to enter yet.",
     "mobileTitle": "Sign in with a mobile number", "mobileNumber": "Mobile number", "mobileHint": "Saudi mobile numbers only, for example 50 123 4567.", "sendCode": "Send code",
@@ -82,8 +81,7 @@
   },
   "files": {
     "title": "My files", "convert": "Convert a page", "kept": "Files are kept for {days} days.", "search": "Search by title or address", "format": "Format", "status": "Status", "all": "All", "results": "{count, plural, =0 {No files found} one {# file found} other {# files found}}", "resultsMore": "More than {count} files found",
-    "document": "Document", "date": "Date", "size": "Size", "expires": "Expires", "actions": "Actions", "expiresToday": "Expires today", "expiresTomorrow": "Expires tomorrow", "expiresIn": "Expires in {days} days", "expiresOn": "Expires {date}",
-    "downloadOf": "Download {format} of {title}", "download": "Download", "more": "More", "moreFor": "More actions for {title}", "again": "Convert again", "delete": "Delete", "viewProgress": "View progress", "seeWhy": "See why",
+    "document": "Document", "date": "Date", "size": "Size", "expires": "Expires", "actions": "Actions", "expiresToday": "Expires today", "expiresTomorrow": "Expires tomorrow", "expiresIn": "Expires in {days} days",     "downloadOf": "Download {format} of {title}", "download": "Download", "more": "More", "moreFor": "More actions for {title}", "again": "Convert again", "delete": "Delete", "viewProgress": "View progress", "seeWhy": "See why",
     "deleteTitle": "Delete this file?", "deleteText": "<title></title> and its entry in My files will be removed. You can't undo this.", "keep": "Keep file", "deleteFile": "Delete file", "deleting": "Deleting", "deleted": "File deleted.",
     "empty": "You have no files yet", "noMatch": "No files match your search", "clear": "Clear filters", "showMore": "Show 25 more", "failed": "We couldn't load your files"
   },
@@ -101,8 +99,7 @@
     "seconds": "{count} seconds", "failures": "Failures by reason", "reason": "Reason", "count": "Count", "share": "Share", "empty": "Nothing to show for this period",
     "contact": "Contact", "status": "Status", "signedUp": "Signed up", "action": "Action", "active": "Active", "suspended": "Suspended", "admin": "Admin", "you": "You", "suspend": "Suspend", "restore": "Restore", "suspendUser": "Suspend {contact}", "restoreUser": "Restore {contact}",
     "suspendTitle": "Suspend this user?", "suspendText": "They will be signed out and won't be able to sign in.", "goBack": "Go back", "suspendButton": "Suspend user", "suspending": "Suspending", "suspendedNotice": "User suspended.", "restoredNotice": "User restored.",
-    "privacy": "Titles, full addresses and files are private and aren't shown here.", "conversionId": "Conversion ID", "userId": "User ID", "domain": "Domain", "errorCode": "Error code", "time": "Time taken", "date": "Date", "all": "All", "failedLoad": "This list couldn't be loaded.",
-    "blockedSites": "Blocked sites", "site": "Site", "siteHint": "Also blocks every address under it, such as www.", "blockReason": "Reason", "block": "Block site", "blocking": "Blocking", "blocked": "Site blocked.", "unblock": "Remove {domain}", "unblocked": "Site removed.",
+    "privacy": "Titles, full addresses and files are private and aren't shown here.", "conversionId": "Conversion ID", "userId": "User ID", "domain": "Domain", "errorCode": "Error code", "time": "Time taken", "date": "Date", "all": "All",     "blockedSites": "Blocked sites", "site": "Site", "siteHint": "Also blocks every address under it, such as www.", "blockReason": "Reason", "block": "Block site", "blocking": "Blocking", "blocked": "Site blocked.", "unblock": "Remove {domain}", "unblocked": "Site removed.",
     "activity": "Activity log", "who": "Who", "what": "Action", "target": "Target", "result": "Result", "when": "Date", "showMore": "Show 25 more", "unblockShort": "Remove", "bySystem": "Operator", "actions": {"suspend_user": "Suspended a user", "restore_user": "Restored a user", "block_site": "Blocked a site", "unblock_site": "Removed a blocked site", "create_admin": "Created an admin", "reset_second_factor": "Reset the second factor"}, "done": "Done"
   },
   "errors": {
@@ -134,7 +131,7 @@
     "OFFLINE": "You're offline. Check your connection and try again."
   },
   "missing": {
-    "notFound": "We can't find that page", "notFoundText": "The link may be wrong, or the page may have been removed.", "noAccess": "You don't have access to this page", "home": "Go to the home page",
+    "notFound": "We can't find that page", "notFoundText": "The link may be wrong, or the page may have been removed.", "home": "Go to the home page",
     "error": "Something went wrong on our side", "errorText": "Nothing you did caused this. Trying again often helps."
   }
 }

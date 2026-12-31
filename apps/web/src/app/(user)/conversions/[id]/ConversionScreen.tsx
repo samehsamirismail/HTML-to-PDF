@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useEffect, useEffectEvent, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { call, Failure } from "@/client/api.ts";
 import { download } from "@/client/download.ts";
 import { useAction, useFailureText } from "@/client/hooks.ts";
@@ -27,7 +27,7 @@ export function ConversionScreen({ initial }: { initial: ConversionDetail }) {
   const live = isLive(conversion);
   const { id, status, formats, options, title, site, dir } = conversion;
 
-  const refresh = useEffectEvent(async () => {
+  const refresh = useCallback(async () => {
     try {
       setConversion(await call<ConversionDetail>(`/api/conversions/${id}`));
       setOffline(false);
@@ -35,7 +35,7 @@ export function ConversionScreen({ initial }: { initial: ConversionDetail }) {
       if (error instanceof Failure && error.code === "OFFLINE") setOffline(true);
       else if (error instanceof Failure && error.code === "NOT_FOUND") location.reload();
     }
-  });
+  }, [id]);
   // Every 2 seconds, or every 10 in a background tab, until the conversion ends.
   useEffect(() => {
     if (!live) return;
@@ -57,7 +57,7 @@ export function ConversionScreen({ initial }: { initial: ConversionDetail }) {
       document.removeEventListener("visibilitychange", wake);
       removeEventListener("online", wake);
     };
-  }, [live]);
+  }, [live, refresh]);
 
   const cancel = () =>
     cancelling.run(

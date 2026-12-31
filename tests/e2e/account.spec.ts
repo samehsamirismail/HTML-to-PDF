@@ -3,7 +3,7 @@ import { codeFor, expect, PASSWORD, signUp, test } from "./support.ts";
 
 const NEW_PASSWORD = "eleven brass kettles on the roof";
 
-test("AUTH-09 AUTH-12 a user changes the name and password, resets it and deletes the account", async ({ page }) => {
+test("US-02 AUTH-07 AUTH-12 a user changes the name and password, resets it and deletes the account", async ({ page }) => {
   const email = await signUp(page);
   await page.goto("/settings");
   await page.getByRole("textbox", { name: "Name" }).fill("Noor");
@@ -44,7 +44,7 @@ test("AUTH-09 AUTH-12 a user changes the name and password, resets it and delete
   await expect(page).toHaveURL(/sign-in/);
 });
 
-test("AUTH-04 AUTH-10 a user signs in with a mobile number and adds an email address", async ({ page }) => {
+test("US-04 AUTH-04 AUTH-10 a user signs in with a mobile number and adds an email address", async ({ page }) => {
   const local = `5${randomInt(10_000_000, 99_999_999)}`;
   await page.goto("/sign-in");
   await page.getByRole("link", { name: "Continue with a mobile number" }).click();
