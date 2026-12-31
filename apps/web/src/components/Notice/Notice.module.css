@@ -1,0 +1,8 @@
+.empty { margin: 0 !important; }
+.notice { display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--color-bg-quiet); color: var(--ink); }
+.notice > svg { margin-block-start: 0.2rem; }
+.notice[data-kind="success"] { background: var(--color-success-bg); } .notice[data-kind="success"] > svg { color: var(--color-success); }
+.notice[data-kind="warning"] { background: var(--color-warning-bg); } .notice[data-kind="warning"] > svg { color: var(--color-warning); }
+.notice[data-kind="error"] { background: var(--color-danger-bg); } .notice[data-kind="error"] > svg { color: var(--color-danger); }
+.body { display: grid; gap: var(--space-3); min-inline-size: 0; overflow-wrap: anywhere; }
+@media (forced-colors: active) { .notice { border: 1px solid; } }

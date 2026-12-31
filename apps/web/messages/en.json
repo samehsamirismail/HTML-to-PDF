@@ -1,0 +1,137 @@
+{
+  "nav": {
+    "skip": "Skip to content", "main": "Main", "convert": "Convert", "files": "My files", "filesShort": "Files", "signIn": "Sign in", "signOut": "Sign out",
+    "account": "Account", "settings": "Account settings", "admin": "Admin", "overview": "Overview", "users": "Users", "conversions": "Conversions",
+    "blockedSites": "Blocked sites", "activity": "Activity log", "footer": "Legal and contact", "privacy": "Privacy policy", "terms": "Terms",
+    "deletion": "Data deletion", "contact": "Contact", "copyright": "Copyright complaints", "narrow": "Open the admin area on a wider screen"
+  },
+  "common": {
+    "tryAgain": "Try again", "change": "Change", "or": "or", "newWindow": "opens in a new tab",
+    "offline": "You're offline. Check your connection and try again.", "remove": "Remove"
+  },
+  "home": {
+    "title": "Turn a web page into a PDF or EPUB",
+    "lead": "Paste a link and get a clean file with a table of contents, working links and correct text direction. There is nothing to install, and your files stay private to you.",
+    "action": "Convert page", "sheetTitle": "How paper sizes work", "sheetSite": "samples.test",
+    "samples": "See what you get",
+    "samplesText": "These are first pages of real files made with this app, from two test pages about paper sizes.",
+    "english": "English sample", "arabic": "Arabic sample",
+    "englishAlt": "First page of a PDF in English. A heading, the source address and date, a paragraph, a picture of nested paper sizes and the start of the next section.",
+    "arabicAlt": "First page of a PDF in Arabic. The heading, text, numbered list and table all start on the right.",
+    "downloadPdf": "Download the PDF", "downloadEpub": "Download the EPUB",
+    "cannot": "What it can't do", "cannotIntro": "The app never works around a site's access controls, so these pages can't be converted:",
+    "cannotSignIn": "Pages behind a sign-in", "cannotPay": "Pages behind a paywall", "cannotCaptcha": "Pages that show a CAPTCHA", "cannotBlocked": "Sites that block automated access"
+  },
+  "auth": {
+    "signIn": "Sign in", "signUp": "Create an account", "email": "Email address", "password": "Password", "newPassword": "New password",
+    "passwordHint": "At least 15 characters. A few unrelated words work well.", "showPassword": "Show password", "forgot": "Forgot your password?",
+    "facebook": "Continue with Facebook", "mobile": "Continue with a mobile number", "email2": "Continue with an email address",
+    "noAccount": "No account yet? <link>Create an account</link>", "haveAccount": "Already have an account? <link>Sign in</link>",
+    "agree": "By creating an account you accept the <terms>terms</terms> and the <privacy>privacy policy</privacy>.",
+    "agreeMobile": "By continuing you accept the <terms>terms</terms> and the <privacy>privacy policy</privacy>.",
+    "sending": "Sending", "signingIn": "Signing in", "creating": "Creating the account", "opening": "Opening Facebook",
+    "keptLink": "Sign up to convert {host}. We've kept your link.", "keptLinkSignIn": "Sign in to convert {host}. We've kept your link.",
+    "ended": "You've been signed out. Sign in to continue.", "freshNeeded": "Sign in again to delete your account.",
+    "passwordChanged": "Password changed. Sign in with the new one.", "accountDeleted": "Your account is closed. Your files and personal data will be removed within 24 hours.",
+    "facebookCancelled": "Facebook sign-in was cancelled.", "facebookExists": "Sign in the way you did before, then add Facebook in account settings.",
+    "facebookFailed": "Facebook sign-in didn't work. Try again, or use another way to sign in.",
+    "codeTitle": "Enter your code", "codeSent": "We sent a 6-digit code to <to></to>.",     "codeLabel": "6-digit code", "confirmCode": "Confirm code", "checking": "Checking", "expiresIn": "Code expires in", "expired": "This code has expired. Send a new one.",
+    "sendNew": "Send a new code", "sendNewIn": "You can send a new code in {seconds, plural, one {# second} other {# seconds}}", "oneMinute": "Your code expires in 1 minute.", "newSent": "We sent a new code.",
+    "startAgain": "Start again from the sign-in page", "nothingSent": "There is no code to enter yet.",
+    "mobileTitle": "Sign in with a mobile number", "mobileNumber": "Mobile number", "mobileHint": "Saudi mobile numbers only, for example 50 123 4567.", "sendCode": "Send code",
+    "smsDown": "Mobile codes aren't working right now. Use email or Facebook.",
+    "forgotTitle": "Reset your password", "forgotText": "Enter the email address of your account.", "forgotSent": "If there's an account for this address, we've sent a code.",
+    "resetTitle": "Choose a new password", "savePassword": "Save new password", "saving": "Saving",
+    "adminTitle": "Admin sign-in", "adminCodeText": "Open your authenticator app and enter the 6-digit code for this account."
+  },
+  "fields": {
+    "emailMissing": "Enter your email address.", "emailInvalid": "Enter an email address like name@example.com.", "passwordMissing": "Enter your password.",
+    "passwordShort": "Use at least 15 characters.", "passwordLong": "Use 128 characters or fewer.", "passwordCommon": "This password is common or has leaked before. Choose another one.",
+    "passwordWrong": "This isn't your current password.", "codeInvalid": "Enter the 6-digit code.", "phoneInvalid": "Enter a Saudi mobile number that starts with 5.",
+    "addressMissing": "Enter a web address.", "nameLong": "Use 80 characters or fewer.", "domainInvalid": "Enter a site such as example.com.", "domainTaken": "This site is already blocked.",
+    "reasonMissing": "Enter a reason.", "rights": "Confirm that you have the right to convert this content.", "otherHost": "Add pages from {host} only."
+  },
+  "convert": {
+    "title": "Convert a page", "address": "Web address", "placeholder": "example.com/article", "check": "Check page", "checking": "Checking", "hint": "Paste the link of a public page to see its details and choose the file you want.",
+    "opening": "Opening the page", "found": "Page found: {title}", "details": "Page details", "site": "Site", "language": "Language", "leadsTo": "This link leads to {address}", "useOther": "Use a different address",
+    "format": "Format", "pdf": "PDF", "pdfText": "For printing and sharing", "epub": "EPUB", "epubText": "For phones and e-readers", "both": "PDF and EPUB", "bothText": "Two files from one conversion",
+    "layout": "Layout", "clean": "Clean reading", "cleanText": "Main content only, without menus and ads", "original": "Original layout", "originalText": "Keeps the page's own design", "epubClean": "The EPUB always uses clean reading.",
+    "pages": "Pages", "onePage": "This page", "severalPages": "Several pages from this site",
+    "more": "More options", "docTitle": "Document title", "images": "Include images", "imagesOn": "images on", "imagesOff": "images off", "paper": "Paper size", "a4": "A4", "letter": "Letter",
+    "orientation": "Orientation", "portrait": "Portrait", "landscape": "Landscape", "portraitLower": "portrait", "landscapeLower": "landscape",
+    "rights": "I have the right to convert this content.", "readTerms": "Read the terms",
+    "toPdf": "Convert to PDF", "toEpub": "Convert to EPUB", "toBoth": "Convert to PDF and EPUB", "starting": "Starting", "goFiles": "Go to My files",
+    "quota": "{left} of {limit} conversions left today", "captionPages": "{count, plural, one {# page} other {# pages}} of the site", "captionEmpty": "Your document will appear here"
+  },
+  "picker": {
+    "inFile": "Pages in your file ({count} of {max})", "links": "Links on this page ({count})", "filter": "Filter links", "moveUp": "Move up: {title}", "moveDown": "Move down: {title}", "remove": "Remove: {title}",
+    "moved": "Moved to position {position} of {count}", "removed": "Removed. {count, plural, one {# page} other {# pages}} left.", "added": "Added as page {count}", "showMore": "Show {count} more", "addOther": "Add another page", "addAddress": "Address of a page on {host}", "addPage": "Add page",
+    "full": "You've reached {max} pages. Remove one to add another.", "none": "No other pages found on this page", "noMatch": "No links match your filter", "drag": "Drag to move"
+  },
+  "status": {
+    "queued": "Waiting", "running": "Converting", "completed": "Ready", "failed": "Failed", "cancelled": "Cancelled", "expired": "Expired", "skipped": "Ready, {count, plural, one {# page} other {# pages}} skipped"
+  },
+  "job": {
+    "converting": "Converting {title}", "ready": "Your file is ready", "readyBoth": "Your files are ready", "failed": "We couldn't convert this page", "cancelled": "Conversion cancelled", "expired": "This file has expired", "expiredMany": "These files have expired",
+    "waiting": "Waiting to start", "ahead": "{count, plural, one {# conversion} other {# conversions}} ahead of yours", "openingOne": "Opening the page", "openingMany": "Opening pages, {done} of {total}", "buildingPdf": "Building the PDF", "buildingEpub": "Building the EPUB",
+    "steps": "Progress", "canClose": "You can close this page. The file will be in My files.", "cancel": "Cancel conversion", "cancelling": "Cancelling", "cancelTitle": "Cancel this conversion?", "cancelText": "It has already started, so it still counts toward your limit.", "keep": "Keep converting",
+    "download": "Download {format}", "preparing": "Preparing", "expires": "Available until <date></date>", "convertAnother": "Convert another page", "convertAgain": "Convert again", "changeOptions": "Change options", "expiredText": "Files are kept for 30 days. You can make a new one with the same options.",
+    "wholePage": "We couldn't find the main text, so we used the whole page.", "imagesSkipped": "Some images couldn't be loaded, so they were left out.", "skippedTitle": "{count, plural, one {# page was} other {# pages were}} skipped.", "skippedList": "Skipped pages",
+    "offline": "You're offline. Your conversion is still running.", "downloadFailed": "The download didn't start. Try again.", "cancelledText": "Nothing was saved."
+  },
+  "files": {
+    "title": "My files", "convert": "Convert a page", "kept": "Files are kept for {days} days.", "search": "Search by title or address", "format": "Format", "status": "Status", "all": "All", "results": "{count, plural, =0 {No files found} one {# file found} other {# files found}}", "resultsMore": "More than {count} files found",
+    "document": "Document", "date": "Date", "size": "Size", "expires": "Expires", "actions": "Actions", "expiresToday": "Expires today", "expiresTomorrow": "Expires tomorrow", "expiresIn": "Expires in {days} days",     "downloadOf": "Download {format} of {title}", "download": "Download", "more": "More", "moreFor": "More actions for {title}", "again": "Convert again", "delete": "Delete", "viewProgress": "View progress", "seeWhy": "See why",
+    "deleteTitle": "Delete this file?", "deleteText": "<title></title> and its entry in My files will be removed. You can't undo this.", "keep": "Keep file", "deleteFile": "Delete file", "deleting": "Deleting", "deleted": "File deleted.",
+    "empty": "You have no files yet", "noMatch": "No files match your search", "clear": "Clear filters", "showMore": "Show 25 more", "failed": "We couldn't load your files"
+  },
+  "settings": {
+    "title": "Account settings", "name": "Name", "nameHint": "Shown in your account menu.", "saveName": "Save name", "saving": "Saving", "nameSaved": "Name saved.",
+    "methods": "Sign-in methods", "email": "Email", "facebook": "Facebook", "mobile": "Mobile number", "connected": "Connected", "only": "This is your only way to sign in.", "removeMethod": "Remove {method}", "addMethod": "Add {method}", "removed": "{method} removed.", "added": "{method} added.",
+    "methodTaken": "This can't be added, because it already belongs to an account.", "sendCode": "Send code", "confirm": "Confirm", "codeSent": "If <destination></destination> can receive a code, we've sent one.", "chooseEmailPassword": "Choose a password for signing in with this address.",
+    "password": "Password", "current": "Current password", "changePassword": "Change password", "passwordChanged": "Password changed. Your other devices were signed out.",
+    "devices": "Where you're signed in", "thisDevice": "This device", "unknownDevice": "Unknown device", "lastUsed": "Last used <date></date>", "signOutDevice": "Sign out {device}", "signedOut": "Device signed out.", "signOutAll": "Sign out of all devices",
+    "delete": "Delete account", "deleteText": "You will be signed out at once, and nobody can sign in to this account again. Your files and personal data will be removed within 24 hours.", "deleteTitle": "Delete your account?", "deleteDialog": "You'll be signed out now. Your files and personal data will be removed within 24 hours.", "keepAccount": "Keep account", "deleting": "Deleting"
+  },
+  "legal": {"draft": "This is a draft. The owner of this service and a lawyer must approve it before launch.", "changed": "Last changed <date></date>", "sections": "On this page"},
+  "admin": {
+    "overview": "Overview", "period": "Period", "24h": "Last 24 hours", "7d": "Last 7 days", "30d": "Last 30 days", "users": "Users", "newUsers": "New users in this period", "conversions": "Conversions", "successRate": "Success rate", "averageTime": "Average time", "waiting": "Waiting now", "none": "None yet",
+    "seconds": "{count} seconds", "failures": "Failures by reason", "reason": "Reason", "count": "Count", "share": "Share", "empty": "Nothing to show for this period",
+    "contact": "Contact", "status": "Status", "signedUp": "Signed up", "action": "Action", "active": "Active", "suspended": "Suspended", "admin": "Admin", "you": "You", "suspend": "Suspend", "restore": "Restore", "suspendUser": "Suspend {contact}", "restoreUser": "Restore {contact}",
+    "suspendTitle": "Suspend this user?", "suspendText": "They will be signed out and won't be able to sign in.", "goBack": "Go back", "suspendButton": "Suspend user", "suspending": "Suspending", "suspendedNotice": "User suspended.", "restoredNotice": "User restored.",
+    "privacy": "Titles, full addresses and files are private and aren't shown here.", "conversionId": "Conversion ID", "userId": "User ID", "domain": "Domain", "errorCode": "Error code", "time": "Time taken", "date": "Date", "all": "All",     "blockedSites": "Blocked sites", "site": "Site", "siteHint": "Also blocks every address under it, such as www.", "blockReason": "Reason", "block": "Block site", "blocking": "Blocking", "blocked": "Site blocked.", "unblock": "Remove {domain}", "unblocked": "Site removed.",
+    "activity": "Activity log", "who": "Who", "what": "Action", "target": "Target", "result": "Result", "when": "Date", "showMore": "Show 25 more", "unblockShort": "Remove", "bySystem": "Operator", "actions": {"suspend_user": "Suspended a user", "restore_user": "Restored a user", "block_site": "Blocked a site", "unblock_site": "Removed a blocked site", "create_admin": "Created an admin", "reset_second_factor": "Reset the second factor"}, "done": "Done"
+  },
+  "errors": {
+    "INVALID_ADDRESS": "That doesn't look like a web address. Check it and try again.",
+    "ADDRESS_NOT_ALLOWED": "We can't convert this address.",
+    "PAGE_NOT_FOUND": "The site says this page doesn't exist. Check the address.",
+    "SITE_UNREACHABLE": "We couldn't reach this site. It may be down. Try again later.",
+    "SIGN_IN_REQUIRED": "This page needs a sign-in, so we can't convert it. Try a public page.",
+    "ACCESS_BLOCKED": "This site doesn't allow automated access, so we can't convert it.",
+    "ROBOTS_DISALLOWED": "The site asks automated tools not to open this page, so we skipped it.",
+    "NOT_A_WEB_PAGE": "This link opens a file. We can only convert web pages.",
+    "NO_CONTENT": "We found nothing to convert on this page. Try the original layout.",
+    "TOO_SLOW": "The page took too long to load. Try again, or choose fewer pages.",
+    "FILE_TOO_LARGE": "The file is larger than 50 MB. Turn off images or choose fewer pages.",
+    "INTERNAL_ERROR": "Something went wrong on our side. This one doesn't count toward your limit. Try again.",
+    "LIMIT_REACHED": "You've used your 10 conversions. You can start another at {time}.",
+    "TOO_MANY_ACTIVE": "You have 2 conversions in progress. Wait for one to finish.",
+    "GENERAL": "Something went wrong on our side. Try again.",
+    "WRONG_DETAILS": "The email or password isn't right. Check both and try again.",
+    "CODE_WRONG": "That code isn't right. You have {left, plural, one {# attempt} other {# attempts}} left.",
+    "CODE_WRONG_PLAIN": "That code isn't right. Try again.",
+    "CODE_EXPIRED": "This code has expired. Send a new one.",
+    "CODE_LOCKED": "Too many attempts. Send a new code at {time}.",
+    "RATE_LIMITED": "Too many attempts. Try again at {time}.",
+    "SIGN_IN_AGAIN": "You've been signed out. Sign in to continue.",
+    "METHOD_TAKEN": "This can't be added, because it already belongs to an account.",
+    "LAST_METHOD": "This is your only way to sign in, so it can't be removed.",
+    "STATE_CHANGED": "This has changed since you opened the page. Reload the page to see it.",
+    "OFFLINE": "You're offline. Check your connection and try again."
+  },
+  "missing": {
+    "notFound": "We can't find that page", "notFoundText": "The link may be wrong, or the page may have been removed.", "home": "Go to the home page",
+    "error": "Something went wrong on our side", "errorText": "Nothing you did caused this. Trying again often helps."
+  }
+}

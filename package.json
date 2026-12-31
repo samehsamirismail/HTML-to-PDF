@@ -1,0 +1,46 @@
+{
+  "name": "html-to-pdf",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "setup": "node deploy/local/setup.ts",
+    "dev": "npm run dev -w @app/web",
+    "build": "npm run build -w @app/web",
+    "check:bundle": "node tests/security/check-bundle.ts",
+    "check:requirements": "node tests/check-requirements.ts",
+    "db:generate": "npm run db:generate -w @app/web",
+    "db:migrate": "node --env-file-if-exists=.env apps/web/cli/migrate.ts",
+    "admin:create": "node --env-file-if-exists=.env --conditions=react-server apps/web/cli/create-admin.ts",
+    "admin:reset-second-factor": "node --env-file-if-exists=.env --conditions=react-server apps/web/cli/reset-admin-second-factor.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/yazl": "3.3.1",
+    "drizzle-kit": "0.31.11",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "lucide-static": "1.98.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
+  }
+}

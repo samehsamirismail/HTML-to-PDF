@@ -1,0 +1,6 @@
+.row { display: inline-flex; align-items: flex-start; gap: var(--space-2); min-block-size: var(--control-height); padding-block: 0.6rem; cursor: pointer; }
+.row input { flex: none; inline-size: 1.25rem; block-size: 1.25rem; margin: 0.15rem 0 0; accent-color: var(--color-action); }
+.row input[aria-invalid="true"] { outline: 2px solid var(--color-danger); outline-offset: 1px; }
+.row[data-off] { color: var(--ink-soft); cursor: not-allowed; }
+.text { min-inline-size: 0; }
+.error { display: flex; gap: var(--space-2); color: var(--color-danger); font-size: var(--text-sm); }

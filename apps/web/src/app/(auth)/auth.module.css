@@ -1,0 +1,5 @@
+.or { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text-soft); font-size: var(--text-sm); }
+.or::before, .or::after { content: ""; flex: 1; block-size: 1px; background: var(--color-divider); }
+.ways { display: grid; gap: var(--space-3); }
+.under { margin-block-start: var(--space-2); }
+.under a { display: inline-flex; align-items: center; min-block-size: var(--control-height); }

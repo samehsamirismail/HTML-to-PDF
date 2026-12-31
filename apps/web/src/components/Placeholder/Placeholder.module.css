@@ -1,0 +1,4 @@
+.region { animation: appear 1ms 300ms both; }
+.block { block-size: 2.5rem; margin-block-start: var(--space-3); border-radius: var(--radius-control); background: var(--color-bg-quiet); }
+.block:nth-child(2n) { inline-size: 70%; }
+@keyframes appear { from { visibility: hidden; } to { visibility: visible; } }

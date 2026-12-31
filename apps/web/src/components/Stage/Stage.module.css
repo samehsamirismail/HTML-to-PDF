@@ -1,0 +1,4 @@
+.caption { min-inline-size: 0; max-inline-size: 22rem; }
+.title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: var(--weight-strong); }
+.facts { color: var(--color-text-soft); font-size: var(--text-sm); }
+@media (min-width: 64rem) { .caption { margin-block-start: var(--space-3); inline-size: 100%; } }

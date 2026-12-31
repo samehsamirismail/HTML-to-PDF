@@ -1,0 +1,45 @@
+# The app machine: docker compose up -d
+# Next to this file, .env holds every value from the "App" part of .env.example, plus the four below.
+#   IMAGES=ghcr.io/owner/html-to-pdf   TAG=v1.0.0
+#   APP_HOST=example.com               The public name, the same as in APP_ORIGIN
+#   PRIVATE_ADDRESS=10.0.0.5           This machine's address in the private network
+name: app
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    environment: { APP_HOST: "${APP_HOST:?}", PRIVATE_ADDRESS: "${PRIVATE_ADDRESS:?}" }
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+      - "${PRIVATE_ADDRESS}:8443:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    logging: &logging { driver: local, options: { max-size: 20m, max-file: "10" } }
+
+  web:
+    image: ${IMAGES:?}/web:${TAG:?}
+    restart: always
+    env_file: .env
+    environment:
+      # Only the migration step may change tables (SEC-14).
+      MIGRATION_DATABASE_URL: ""
+    read_only: true
+    tmpfs: ["/tmp", "/app/apps/web/.next/cache:mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges]
+    logging: *logging
+
+  # One-off commands, for example:
+  #   docker compose run --rm tools node apps/web/cli/migrate.ts
+  #   docker compose run --rm tools npm run admin:create -- someone@example.com
+  tools:
+    image: ${IMAGES}/tools:${TAG}
+    profiles: [tools]
+    env_file: .env
+
+volumes:
+  caddy:

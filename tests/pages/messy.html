@@ -1,0 +1,15 @@
+<!doctype html><html lang="en-us"><head><meta charset="utf-8"><title>Untidy &amp; "odd" markup</title></head><body><article>
+<h1>Untidy &amp; "odd" markup</h1><p>This page nests elements in ways that browsers forgive and e-book readers do not. This page nests elements in ways that browsers forgive and e-book readers do not. This page nests elements in ways that browsers forgive and e-book readers do not. This page nests elements in ways that browsers forgive and e-book readers do not. This page nests elements in ways that browsers forgive and e-book readers do not. This page nests elements in ways that browsers forgive and e-book readers do not. This page nests elements in ways that browsers forgive and e-book readers do not. This page nests elements in ways that browsers forgive and e-book readers do not. </p>
+<a href="article.html"><div><h2 id="a b">A heading in a link</h2><p>LINKED-MARKER A paragraph in a link.</p></div></a>
+<span id="dup">Text in a span <div id="dup">DIV-IN-SPAN</div> more text</span>
+<ul><li>One<ul>stray text<li>Two</li></ul></li><p>PARAGRAPH-IN-LIST</p><div><li>Three</li></div></ul>
+<dl><dd>A definition with no term</dd><dt>A term with no definition</dt></dl><dl><div><dt>Good</dt><dd>GOOD-DEFINITION</dd></div></dl>
+<table><tr><td colspan="0">a</td><td rowspan="x">b</td></tr><tr><td><h3>Heading in a cell</h3><ul><li>x</li></ul></td><td><table><tr><td>inner 1</td><td>inner 2</td></tr></table></td></tr></table>
+<table><tbody><tr><th><p>TH-IN-BODY</p></th><th>2</th></tr><tr><td>1</td><td></td></tr></tbody></table>
+<h4><button><span>BUTTON-HEADING</span></button></h4><button>BUTTON-DROPPED</button>
+<p><a href="https://example.org/a|b?q=[1]&amp;x=100%">Odd address</a> <a href="javascript:alert(1)">Script link</a> <a href="https://exa mple/">Broken</a> <a name="old">Old anchor</a> <a href="#old">To old anchor</a></p>
+<figure><figcaption>First caption</figcaption><img src="images/a-series.png"><figcaption>Second caption</figcaption></figure><figure><img src="images/none.png"><figcaption>PICTURE-MISSING</figcaption></figure>
+<p>Control  characters, <ruby>漢<rp>(</rp><rt>kan</rt><rp>)</rp></ruby>, <time datetime="nonsense">a time</time>, <font color="red">old font</font>, <x-thing>a custom element</x-thing>, H<sub>2</sub>O.</p>
+<svg width="200" height="100" viewBox="0 0 200 100"><rect width="200" height="100" fill="teal"/></svg>
+<section dir="ltr"><p lang="ar" dir="rtl">فقرة عربية داخل صفحة إنجليزية.</p></section>
+<ol start="3" reversed><li value="9">Nine</li><li>Eight</li></ol><hr><p>Last words of the page.</p></article></body></html>
