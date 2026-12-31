@@ -1,0 +1,2 @@
+# The list of common passwords that the sign-up form refuses. Not a secret.
+ed92d3f104aee735251e45bd6f363f583715535a:apps/web/src/server/integrations/leaked-passwords.ts:generic-api-key:9
