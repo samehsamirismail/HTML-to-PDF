@@ -73,6 +73,8 @@ export function FileList({ list, query, days }: { list: List; query: Query; days
       setState((old) => ({ ...old, items: old.items.filter((item) => item.id !== doomed!.id) }));
       setDoomed(null);
       setNotice(t("deleted"));
+      // The server knows whether other rows are left, and which screen to show if not.
+      if (items.length === 1) router.refresh();
       requestAnimationFrame(() => {
         const titles = [...(body.current?.querySelectorAll<HTMLElement>("[data-title]") ?? [])].filter((title) => title.offsetParent);
         (titles[Math.min(index, titles.length - 1)] ?? document.querySelector<HTMLElement>("h1"))?.focus();

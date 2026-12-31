@@ -37,7 +37,6 @@
 .stack[data-both] > * { grid-area: 1 / 1; }
 .stack[data-both] .cover { justify-self: end; align-self: start; max-inline-size: 13rem; margin-block-start: -1rem; }
 .stack[data-both] .pages { z-index: 1; justify-self: start; justify-items: start; padding-inline-end: 4rem; padding-block-start: var(--space-5); }
-.stack[data-both] .cover .title { visibility: hidden; }
 
 .stack[data-settle] { animation: settle var(--time-sheet) var(--ease); }
 @keyframes settle { from { translate: 0 -8px; } }
@@ -56,3 +55,5 @@
   .pages[data-several] .sheet { box-shadow: 3px 3px 0 -1px var(--paper), 3px 3px 0 0 var(--rule), 6px 6px 0 -1px var(--paper), 6px 6px 0 0 var(--rule); }
 }
 @media (forced-colors: active) { .sheet { border: 1px solid; } }
+/* The page in front would cut these words in half. */
+.stack[data-both] .cover > * { visibility: hidden; }
