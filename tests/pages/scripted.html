@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Folding a sheet</title><link rel="stylesheet" href="style.css"></head><body><header><nav class="menu"><a href="index.html">Home</a><a href="article.html">Paper sizes</a><a href="arabic.html">العربية</a><a href="tables.html">Tables</a><a href="scripted.html">Script</a></nav></header>
+<div class="page"><main id="app"><p>Loading</p></main></div><script>
+setTimeout(() => {
+  app.innerHTML = '<article><h1>Folding a sheet</h1><p>SCRIPT-MARKER A sheet of paper can be folded in half about seven times by hand, because each fold doubles the number of layers and halves the area that is left to fold.</p><p>After seven folds the stack has 128 layers. The text on this page did not exist until a script wrote it, a moment after the page opened in the browser.</p><fold-note></fold-note><div style="height:3000px"></div><p>LATE-TEXT The picture below is loaded only when a reader scrolls down to it.</p><p id="late"></p></article>';
+  new IntersectionObserver(([entry], watcher) => { if (entry.isIntersecting) { watcher.disconnect(); late.innerHTML = '<img alt="Late picture" src="images/late.png">'; } }).observe(late);
+}, 300);
+customElements.define('fold-note', class extends HTMLElement { connectedCallback() { this.attachShadow({ mode: 'open' }).innerHTML = '<p>SHADOW-MARKER This sentence is inside a component with its own shadow tree.</p>'; } });
+</script></body></html>

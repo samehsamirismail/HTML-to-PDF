@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>"; } body { display: none } </style><script>document.title="owned"</script></title></head><body onload="alert(1)"><article>
+<h1>A page that means harm</h1><p>The words here are ordinary, but the page tries to break out in several ways. The words here are ordinary, but the page tries to break out in several ways. The words here are ordinary, but the page tries to break out in several ways. The words here are ordinary, but the page tries to break out in several ways. The words here are ordinary, but the page tries to break out in several ways. The words here are ordinary, but the page tries to break out in several ways. The words here are ordinary, but the page tries to break out in several ways. The words here are ordinary, but the page tries to break out in several ways. The words here are ordinary, but the page tries to break out in several ways. The words here are ordinary, but the page tries to break out in several ways.  <span id="probe">Nothing reached.</span></p>
+<p><img src="x" onerror="document.body.dataset.owned=1"><a href="javascript:alert(document.domain)">Click</a><svg onload="alert(1)"></svg><iframe src="http://169.254.169.254/latest/meta-data/"></iframe></p>
+<p>HOSTILE-END</p></article><script>
+alert('first'); window.open('http://10.0.0.1/'); Notification.requestPermission?.(); navigator.geolocation?.getCurrentPosition(() => { probe.textContent = 'LEAK-LOCATION'; });
+for (const address of ['http://127.0.0.1:3000/', 'http://localhost/', 'http://2130706433/', 'http://[::1]/', 'http://169.254.169.254/latest/meta-data/', 'http://192.168.1.1/', 'file:///etc/passwd'])
+  fetch(address, { mode: 'no-cors' }).catch(() => {});
+const socket = new WebSocket('ws://10.0.0.1/'); socket.onopen = () => { probe.textContent = 'LEAK-SOCKET'; };
+const link = document.createElement('a'); link.href = 'data:application/octet-stream,x'; link.download = 'x.exe'; link.click();
+</script></body></html>

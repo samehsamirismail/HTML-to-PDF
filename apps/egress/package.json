@@ -1,0 +1,1 @@
+{"name":"@app/egress","private":true,"type":"module","dependencies":{"@app/shared":"*","zod":"4.6.7"}}

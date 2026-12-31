@@ -1,0 +1,102 @@
+# Everything on one computer, with invented data: docker compose up --build
+# Production uses deploy/app and deploy/converter on two machines instead.
+name: html-to-pdf
+
+x-web-env: &web-env
+  DATABASE_URL: postgres://app_user:${APP_USER_PASSWORD}@db:5432/app
+  MIGRATION_DATABASE_URL: ""
+  SMTP_URL: smtp://mail:1025
+  STORAGE_ENDPOINT: http://bucket:8333
+  STORAGE_PUBLIC_ENDPOINT: http://localhost:8333
+
+x-converter: &converter
+  build: { context: ., dockerfile: apps/converter/Dockerfile }
+  image: html-to-pdf-converter
+  restart: always
+  read_only: true
+  tmpfs: ["/tmp:mode=1777,size=1g"]
+  shm_size: 512m
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges", "seccomp=deploy/converter/seccomp.json"]
+  networks: [sealed]
+  depends_on: [egress]
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run "npm run setup" first}
+      APP_USER_PASSWORD: ${APP_USER_PASSWORD}
+      APP_MIGRATOR_PASSWORD: ${APP_MIGRATOR_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+      - ./deploy/roles.sql:/roles.sql:ro
+      - ./deploy/local/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck: { test: [CMD, pg_isready, -h, 127.0.0.1, -U, app_user, -d, app], interval: 2s, retries: 30 }
+
+  bucket:
+    image: chrislusf/seaweedfs:4.59
+    command: server -dir=/data -s3 -ip.bind=0.0.0.0
+    environment: { AWS_ACCESS_KEY_ID: "${STORAGE_KEY_ID}", AWS_SECRET_ACCESS_KEY: "${STORAGE_SECRET}" }
+    volumes: [bucket:/data]
+    ports: ["127.0.0.1:8333:8333"]
+
+  # Catches every email and text message. Read them at http://localhost:8025
+  mail:
+    image: axllent/mailpit:v1.35
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+
+  setup:
+    build: { context: ., dockerfile: apps/web/Dockerfile, target: tools }
+    image: html-to-pdf-tools
+    command: sh -c "node apps/web/cli/migrate.ts && node apps/web/cli/create-bucket.ts"
+    env_file: .env
+    environment:
+      <<: *web-env
+      MIGRATION_DATABASE_URL: postgres://app_migrator:${APP_MIGRATOR_PASSWORD}@db:5432/app
+    depends_on: { db: { condition: service_healthy }, bucket: { condition: service_started } }
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    image: html-to-pdf-web
+    env_file: .env
+    environment: *web-env
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: { setup: { condition: service_completed_successfully }, mail: { condition: service_started } }
+
+  egress:
+    build: { context: ., dockerfile: apps/egress/Dockerfile }
+    image: html-to-pdf-egress
+    environment:
+      APP_ENV: local
+      APP_PRIVATE_URL: http://web:3000
+      PRIVATE_TEST_HOSTS: samples.test
+    networks: [default, sealed]
+
+  converter:
+    <<: *converter
+    environment: { JOB_KIND: convert, API_URL: "http://egress:8081", PROXY_URL: "http://egress:3128", CONVERTER_TOKEN: "${CONVERTER_TOKEN}" }
+    mem_limit: 2g
+    cpus: 1.5
+
+  checker:
+    <<: *converter
+    environment: { JOB_KIND: check, API_URL: "http://egress:8081", PROXY_URL: "http://egress:3128", CONVERTER_TOKEN: "${CONVERTER_TOKEN}" }
+    mem_limit: 1g
+    cpus: 1
+
+  # Pages to convert without the internet: http://samples.test/article.html
+  samples:
+    image: caddy:2-alpine
+    command: caddy file-server --root /pages --listen :80
+    volumes: ["./tests/pages:/pages:ro"]
+    networks: { default: { aliases: [samples.test] } }
+
+networks:
+  sealed: { internal: true }
+
+volumes:
+  db:
+  bucket:

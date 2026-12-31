@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>How paper sizes work | The paper handbook</title><link rel="stylesheet" href="style.css"></head><body><header><nav class="menu"><a href="index.html">Home</a><a href="article.html">Paper sizes</a><a href="arabic.html">العربية</a><a href="tables.html">Tables</a><a href="scripted.html">Script</a></nav></header>
+<div class="page"><main><article><h1>How paper sizes work</h1>
+<p>Most of the world uses paper sizes from one standard, ISO 216. Its best known sheet is A4, which measures 210 by 297 millimeters. The United States and Canada mostly use Letter, which measures 8.5 by 11 inches.</p>
+<figure><img src="images/a-series.png" alt="One A0 sheet divided into A1, A2, A3, A4 and A5" loading="lazy"><figcaption>Each sheet is half of the one before it.</figcaption></figure>
+<h2 id="series">The A series</h2>
+<p>Every size in the A series has the same shape. The long side is the short side multiplied by the square root of two, about 1.414. Fold a sheet in half across its long side and the result has the same proportions again.</p>
+<p>A0 has an area of one square meter. A1 is half of A0, A2 is half of A1, and so on down to A10, which is smaller than a credit card. See the <a href="tables.html#a-series">full table of sizes</a> or the <a href="https://www.iso.org/standard/36631.html">standard itself</a>.</p>
+<h3>Why the ratio matters</h3>
+<p>Because the shape never changes, a drawing made for A3 fits on A4 without cropping. A copier only needs to scale it to 71 percent, which is one divided by the square root of two.</p>
+<blockquote><p>A sheet that keeps its shape when it is folded can be enlarged or reduced without wasted margins.</p></blockquote>
+<h2 id="letter">Letter and Legal</h2>
+<p>Letter is a little wider and a little shorter than A4. A document made for one often needs new page breaks on the other, so it helps to choose the paper before you print.</p>
+<ol><li>Letter: 8.5 by 11 inches.</li><li>Legal: 8.5 by 14 inches.<ul><li>Used for some contracts in the United States.</li></ul></li><li>Tabloid: 11 by 17 inches.</li></ol>
+<h2 id="calculate">Work out a size</h2>
+<p>This short function returns the width and height of any A size in millimeters.</p>
+<pre><code>function aSize(n) {
+  let [width, height] = [841, 1189];
+  for (let i = 0; i &lt; n; i++) [width, height] = [Math.floor(height / 2), width];
+  return { width, height };
+}
+console.log(aSize(4)); // { width: 210, height: 297 }</code></pre>
+<dl><dt>Portrait</dt><dd>The short side is at the top.</dd><dt>Landscape</dt><dd>The long side is at the top.</dd></dl>
+<p>Go back to <a href="#series">the A series</a>, or read <a href="arabic.html">the Arabic version</a>.</p>
+</article></main><aside class="advert sidebar"><h2>ADVERTISEMENT-MARKER</h2><p>Buy two reams and get one free.</p></aside></div>
+<div class="cookies">COOKIE-MARKER We use cookies. <button>Accept</button></div><footer>Sample pages for the converter tests. <a href="index.html">Home</a></footer></body></html>
