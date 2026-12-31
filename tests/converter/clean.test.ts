@@ -58,7 +58,7 @@ test("CNV-05: content written by scripts, shadow trees and late images are inclu
   expect((await epubParts(epub!)).names).toContain("EPUB/images/image-1.png");
 });
 
-test("OUT-09: Arabic pages keep their direction", async () => {
+test("US-08, OUT-09: Arabic pages keep their direction", async () => {
   const { pdf, epub } = await kit.run(["arabic.html"], [...both]);
   const words = await pdfWords(pdf!);
   const heading = words.find((word) => word.text.includes("السلسلة") || [...word.text].reverse().join("").includes("السلسلة"))!;
@@ -72,7 +72,7 @@ test("OUT-09: Arabic pages keep their direction", async () => {
   expect(await epubProblems(epub!)).toEqual([]);
 });
 
-test("OUT-07, OUT-08: untidy pages still give a valid EPUB with nothing from outside", async () => {
+test("INT-06, OUT-07, OUT-08: untidy pages still give a valid EPUB with nothing from outside", async () => {
   const { epub, result } = await kit.run(["messy.html"], ["epub"]);
   expect(result).toMatchObject({ notes: ["images_skipped"] });
   expect(await epubProblems(epub!)).toEqual([]);

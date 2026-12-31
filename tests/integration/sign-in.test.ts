@@ -73,7 +73,7 @@ describe("email", () => {
     expect((await client.auth("verify-email", { email, code: second })).status).toBe(200);
   });
 
-  it("AUTH-08 refuses short, common and leaked passwords and accepts any script", async () => {
+  it("INT-08 AUTH-08 refuses short, common and leaked passwords and accepts any script", async () => {
     const attempt = async (password: string) => (await new Client().auth("sign-up", { email: newEmail(), password })).body.error?.fields?.password;
     expect(await attempt("too short 14ch")).toBe("TOO_SHORT");
     expect(await attempt("passwordpassword")).toBe("COMMON");
@@ -203,7 +203,7 @@ describe("sessions", () => {
 });
 
 describe("mobile", () => {
-  it("AUTH-04 signs up and in with a code, for Saudi numbers only", async () => {
+  it("DAT-03 AUTH-04 signs up and in with a code, for Saudi numbers only", async () => {
     const phone = newPhone();
     const client = new Client();
     expect((await client.auth("code", { purpose: "mobile-sign-in", destination: "+447700900123" })).status).toBe(422);
@@ -282,7 +282,7 @@ describe("Facebook", () => {
     return { address, location: back.response.headers.get("location") ?? "" };
   };
 
-  it("AUTH-03 DAT-05 creates an account without an email and keeps no tokens", async () => {
+  it("US-03 AUTH-03 DAT-05 creates an account without an email and keeps no tokens", async () => {
     const id = crypto.randomUUID();
     facebook({ id, name: "Mona" });
     const client = new Client();

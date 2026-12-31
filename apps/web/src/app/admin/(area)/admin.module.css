@@ -2,7 +2,7 @@
 .wide > * + * { margin-block-start: var(--space-5); }
 .signOut { min-block-size: var(--control-height); padding: 0; border: 0; background: none; color: var(--color-link); text-decoration: underline; cursor: pointer; }
 .wide { display: none; }
-.filters { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-block-end: var(--space-5); }
 .filters > * { inline-size: 14rem; }
 .form { display: grid; gap: var(--space-4); max-inline-size: var(--width-form); }
 .numbers { max-inline-size: var(--width-text); margin: 0; border-block-start: 1px solid var(--color-divider); }

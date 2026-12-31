@@ -47,7 +47,7 @@ describe("address check", () => {
 });
 
 describe("conversion", () => {
-  it("CNV-01 CNV-08 CNV-09 runs from start to download", async () => {
+  it("US-09 INT-04 CNV-01 CNV-08 CNV-09 runs from start to download", async () => {
     const checkId = await checked(client);
     const { body } = await convert(client, { checkId, formats: ["pdf", "epub"] });
     expect(await get(body.id)).toMatchObject({ status: "queued", ahead: 0, files: [] });
@@ -185,7 +185,7 @@ describe("conversion", () => {
 describe("my files", () => {
   const list = async (who: Client, query = "") => (await who.call(conversionsRoute.GET, "GET", `/api/conversions?${query}`)).body;
 
-  it("FIL-01 FIL-02 searches, filters and treats wildcards as plain text", async () => {
+  it("SEC-07 FIL-01 FIL-02 searches, filters and treats wildcards as plain text", async () => {
     const who = await signedUp();
     const checkId = await checked(who);
     for (const title of ["Growth 100%", "تقرير السوق", "Under_score"]) {

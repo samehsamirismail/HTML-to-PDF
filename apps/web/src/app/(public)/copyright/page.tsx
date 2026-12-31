@@ -28,7 +28,7 @@ export default function Copyright() {
           ),
         },
         { title: "What we do", body: <p>We check the request and can block the whole site, so that nobody can convert it here.</p> },
-        { title: "Without writing to us", body: <p>The service also follows robots.txt, so a rule there that refuses automated visits works too.</p> },
+        { title: "Without writing to us", body: <p>The service follows a site&apos;s robots.txt when it lists links and when it joins several pages. It does not check it when a user enters the address of one page, so write to us if you want that stopped as well.</p> },
       ]}
     />
   );
